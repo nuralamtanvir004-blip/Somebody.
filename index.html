@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I Really Need You ❤️</title>
+<meta name="claude:search" content="A romantic cinematic 3D web page. Tap a gradient Press button, choose one of twelve 3D airplanes, then watch it fly through a starry night sky drawing a glowing heart while the camera follows. Ends with a glowing animated message “I really need you”. Like an animated love proposal or valentine card.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Hind+Siliguri:wght@400;600&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffd1e3;--bg2:#9ec2ff;--card:rgba(255,255,255,.65);--text:#2a1838;--muted:#6b5577;--ring:#ff3c8e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0a0d2c;--bg2:#3b0f48;--card:rgba(255,255,255,.08);--text:#fff;--muted:#cdbbe6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#0a0d2c;--bg2:#3b0f48;--card:rgba(255,255,255,.08);--text:#fff;--muted:#cdbbe6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--text);font-family:Poppins,'Hind Siliguri',system-ui,sans-serif;overflow-x:hidden}
+.page{display:none;min-height:100%;flex-direction:column;align-items:center}
+.page.on{display:flex}
+#start{justify-content:center;gap:1.5rem}
+#start p{font-family:'Hind Siliguri',sans-serif;color:var(--muted);margin:0}
+.press{font:800 clamp(1.6rem,6vw,2.4rem) Poppins,sans-serif;letter-spacing:.08em;padding:1rem 3.4rem;border:0;border-radius:999px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#ff3c8e,#ff8a00,#ffd000,#00d4ff,#a83cff,#ff3c8e);background-size:300% 100%;animation:grad 4s linear infinite;box-shadow:0 12px 40px rgba(255,60,142,.45);transition:transform .15s}
+.press:active{transform:scale(.94)}
+.press:focus-visible,.plane:focus-visible,.btn:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@keyframes grad{to{background-position:300% 0}}
+#select{padding:1.5rem 1rem 2.5rem}
+h1{font-family:'Hind Siliguri',sans-serif;font-weight:600;font-size:1.5rem;margin:.5rem 0 1.25rem;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem;width:100%;max-width:900px}
+.plane{background:var(--card);backdrop-filter:blur(8px);border:2px solid transparent;border-radius:18px;padding:.6rem .5rem 1rem;text-align:center;cursor:pointer;color:inherit;font:inherit;transition:transform .2s,border-color .2s}
+.plane:hover{transform:translateY(-4px);border-color:var(--ring)}
+.plane img{width:110px;height:110px;display:block;margin:0 auto}
+.plane b{display:block;font-size:.95rem}
+.plane small{color:var(--muted)}
+#fly{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#3a0d4a 0%,#12082e 45%,#04030f 100%)}
+canvas{width:100%;height:100%;display:block}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+.bar{position:absolute;left:0;right:0;height:0;background:#000;transition:height 1.6s cubic-bezier(.2,.7,.2,1)}
+.bar.t{top:0}.bar.b{bottom:0}
+#fly.on .bar{height:9vh}
+.msg{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;font:italic 700 20px/1.22 'Playfair Display',Georgia,serif}
+.msg .ln{display:block;white-space:nowrap}
+.msg .g .ch{color:#ffe08a}
+.msg .ch{display:inline-block;opacity:0;color:hsl(calc(335 + var(--i)*.5) 100% 90%);text-shadow:0 0 8px #ff7ab8,0 0 26px #ff3c8e,0 0 64px #ff0f6e}
+.msg .sp{display:inline-block;width:.3em}
+.msg.show .ch{animation:rv 1.3s cubic-bezier(.2,.7,.2,1) forwards,gl 2.6s ease-in-out 1;animation-delay:calc(var(--i)*.04s),calc(var(--i)*.04s + 1.4s)}
+.msg.show{animation:blinkOnce .8s ease-in-out 1 4.2s}
+@keyframes blinkOnce{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes rv{from{opacity:0;filter:blur(16px);transform:translateY(26px) scale(1.7)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes gl{from{text-shadow:0 0 6px #ff7ab8,0 0 18px #ff3c8e,0 0 40px #ff0f6e}to{text-shadow:0 0 12px #fff,0 0 36px #ff3c8e,0 0 90px #ff0f6e}}
+.ctrl{position:absolute;left:0;right:0;bottom:calc(11vh + env(safe-area-inset-bottom,0px));display:flex;gap:.6rem;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1s}
+.ctrl.show{opacity:1;pointer-events:auto}
+.btn{font:600 .95rem 'Hind Siliguri',sans-serif;padding:.55rem 1.2rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.press{animation:none}}
+</style>
+</head>
+<body>
+<section id="start" class="page on">
+  <button class="press" id="press">Press</button>
+  <p>একবার চাপ দাও…</p>
+</section>
+<section id="select" class="page">
+  <h1>তোমার প্লেন বেছে নাও ✈️</h1>
+  <div class="grid" id="grid"></div>
+</section>
+<section id="fly" class="page">
+  <canvas id="cv"></canvas>
+  <div class="vig"></div><div class="bar t"></div><div class="bar b"></div>
+  <div class="msg" id="msg"></div>
+  <div class="ctrl" id="ctrl"><button class="btn" id="again">আবার দেখো</button><button class="btn" id="back">অন্য প্লেন</button></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+// name, sub, accent, body, params
+const planes=[
+["Boeing 747","জাম্বো জেট","#ff3c8e","#eef1f8",{L:7,r:.5,b:4.2,c:1.7,ct:.5,sw:1.6,x0:.3,eng:4,fins:1,hs:1.5}],
+["Airbus A380","ডাবল-ডেকার","#00d4ff","#f2f4fa",{L:7.5,r:.68,b:4.8,c:1.9,ct:.6,sw:1.7,x0:.2,eng:4,fins:1,hs:1.7}],
+["Boeing 787","ড্রিমলাইনার","#ffd000","#e9eef7",{L:6.8,r:.45,b:4.4,c:1.5,ct:.45,sw:1.5,x0:.3,eng:2,fins:1,hs:1.4}],
+["Concorde","সুপারসনিক","#ffffff","#f6f6fb",{L:8.4,r:.3,b:2.1,c:4.4,ct:.5,sw:3.6,x0:-.9,eng:4,fins:1,hs:0}],
+["F-22 Raptor","ফাইটার জেট","#7cff6b","#6d7787",{L:6,r:.35,b:1.9,c:2.3,ct:.7,sw:1.5,x0:-.7,eng:"fuse",fins:2,hs:1.3}],
+["SR-71 Blackbird","স্পাই প্লেন","#b48cff","#1c1c26",{L:8,r:.28,b:2,c:4.6,ct:.8,sw:3.5,x0:-.5,eng:2,fins:2,hs:0,fz:.9}],
+["Cessna 172","ছোট প্রাইভেট","#ff8a00","#f5f1e6",{L:4.2,r:.38,b:3.4,c:.95,ct:.75,sw:.1,x0:.3,eng:0,fins:1,hs:1.2,prop:1}],
+["Spitfire","ক্লাসিক যুদ্ধবিমান","#ff5e5e","#6f8a5a",{L:4.8,r:.4,b:3.6,c:1.6,ct:.5,sw:.7,x0:.1,eng:0,fins:1,hs:1.2,prop:1}],
+["B-2 Spirit","স্টেলথ বোম্বার","#9ad0ff","#2a2d38",{L:2.4,r:.28,b:5,c:4,ct:.4,sw:3.3,x0:-.3,eng:0,fins:0,hs:0}],
+["Antonov An-225","কার্গো জায়ান্ট","#ffb3d9","#e9edf5",{L:9,r:.78,b:5.2,c:2,ct:.6,sw:1.8,x0:.2,eng:6,fins:2,hs:2.5,fz:2.4}],
+["Learjet 75","বিজনেস জেট","#4dffd2","#f1f3f8",{L:4.5,r:.3,b:2.6,c:1.1,ct:.5,sw:1,x0:.2,eng:"rear",fins:1,hs:1.1}],
+["Sukhoi Su-57","মাল্টিরোল ফাইটার","#ff7ad9","#8a93a3",{L:6.2,r:.35,b:1.9,c:2.4,ct:.6,sw:1.6,x0:-.6,eng:"fuse",fins:2,hs:1.5}]];
+const T=THREE,M=(c,m=.5,r=.35)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r,side:T.DoubleSide});
+function slab(pts,t,rot){const s=new T.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));const g=new T.ExtrudeGeometry(s,{depth:t,bevelEnabled:false});g.translate(0,0,-t/2);if(rot)g.rotateX(Math.PI/2);return g}
+function cyl(rt,rb,l,mat){const m=new T.Mesh(new T.CylinderGeometry(rt,rb,l,16),mat);m.rotation.z=-Math.PI/2;return m}
+function build(d){
+  const [,,ac,bc,p]=d,g=new T.Group(),body=M(bc,.6,.3),acc=M(ac,.4,.35),{L,r,b,c,ct,sw,x0}=p;
+  g.add(cyl(r,r*.85,L,body));
+  const nose=new T.Mesh(new T.ConeGeometry(r,L*.22,18),body);nose.rotation.z=-Math.PI/2;nose.position.x=L/2+L*.11;g.add(nose);
+  const tail=new T.Mesh(new T.ConeGeometry(r*.85,L*.3,18),body);tail.rotation.z=Math.PI/2;tail.position.x=-L/2-L*.15;g.add(tail);
+  const cp=new T.Mesh(new T.SphereGeometry(r*.62,14,10),M("#7ec8ff",.9,.1));cp.scale.set(1.5,.7,.8);cp.position.set(L*.26,r*.78,0);g.add(cp);
+  const w=slab([[x0+c/2,0],[x0+c/2-sw,b],[x0+c/2-sw-ct,b],[x0-c/2,0]],.09,true);
+  const w1=new T.Mesh(w,acc),w2=new T.Mesh(w,acc);w1.position.y=w2.position.y=-r*.25;w2.scale.z=-1;g.add(w1,w2);
+  const tx=-L/2+.4;
+  if(p.hs){const h=slab([[tx+.4,0],[tx-.1,p.hs],[tx-.5,p.hs],[tx-.4,0]],.07,true),h1=new T.Mesh(h,acc),h2=new T.Mesh(h,acc);h2.scale.z=-1;g.add(h1,h2)}
+  if(p.fins){const fh=Math.max(L*.15,.8),f=slab([[tx+.5,r*.4],[tx-.3,r*.4+fh],[tx-.85,r*.4+fh],[tx-.65,r*.4]],.07,false);
+    (p.fins==2?[-1,1]:[0]).forEach(s=>{const m=new T.Mesh(f,acc);m.position.z=s*(p.fz||r*1.3);g.add(m)})}
+  const eg=new T.CylinderGeometry(r*.4,r*.32,1.2,12),em=M("#aab3c4",.8,.3),zs=[];
+  if(p.eng==2)zs.push(.36);if(p.eng==4)zs.push(.26,.52);if(p.eng==6)zs.push(.2,.4,.6);
+  zs.forEach(f=>{[-1,1].forEach(s=>{const z=f*b,e=new T.Mesh(eg,em);e.rotation.z=-Math.PI/2;e.position.set(x0+c/2-sw*f-.3,-r*.6,s*z);g.add(e)})});
+  if(p.eng=="rear"||p.eng=="fuse")[-1,1].forEach(s=>{const e=new T.Mesh(eg,em);e.rotation.z=-Math.PI/2;e.position.set(p.eng=="rear"?-L*.34:-L*.4,p.eng=="rear"?r*.2:0,s*(r+(p.eng=="rear"?.3:.05)));g.add(e)});
+  if(p.prop){const pr=new T.Mesh(new T.BoxGeometry(.06,r*5,.16),M("#333",.3,.6));pr.position.x=L/2+L*.22;g.add(pr);g.userData.prop=pr}
+  const box=new T.Box3().setFromObject(g),cn=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3());
+  g.position.sub(cn);const o=new T.Group(),i=new T.Group();i.add(g);o.add(i);o.userData={inner:i,prop:g.userData.prop,len:Math.max(sz.x,sz.z)};return o}
+function lights(s){s.add(new T.HemisphereLight(0xffffff,0x553377,.9));const d=new T.DirectionalLight(0xffffff,1.3);d.position.set(5,10,20);s.add(d);const q=new T.PointLight(0xff5fa8,1.2,80);q.position.set(0,0,12);s.add(q)}
+// thumbnails
+let thumbs=planes.map(()=>"");
+try{
+  const tc=document.createElement('canvas'),tr=new T.WebGLRenderer({canvas:tc,alpha:true,antialias:true,preserveDrawingBuffer:true});
+  tr.setSize(220,220,false);tr.setPixelRatio(1);const ts=new T.Scene(),tcam=new T.PerspectiveCamera(35,1,.1,100);tcam.position.set(0,0,10);lights(ts);
+  planes.forEach((d,n)=>{const o=build(d);o.userData.inner.rotation.x=1.0;o.rotation.z=.45;o.scale.setScalar(5/o.userData.len);ts.add(o);tr.render(ts,tcam);thumbs[n]=tc.toDataURL();ts.remove(o)});
+}catch(e){}
+$('grid').innerHTML=planes.map((p,i)=>`<button class="plane" data-i="${i}"><img alt="${p[0]}" src="${thumbs[i]}"><b>${p[0]}</b><small>${p[1]}</small></button>`).join('');
+$('press').onclick=()=>show('select');
+$('grid').onclick=e=>{const b=e.target.closest('.plane');if(b)fly(+b.dataset.i)};
+$('back').onclick=()=>{cancelAnimationFrame(raf);$('fly').classList.remove('on');show('select')};
+$('again').onclick=()=>fly(cur);
+// message
+(function(){let n=0;const l=(s,k)=>'<span class="ln '+(k||'')+'">'+[...s].map(c=>c==' '?'<span class="sp"></span>':`<span class="ch" style="--i:${n++}">${c}</span>`).join('')+'</span>';
+$('msg').innerHTML=l('I really need You')+l('in my Life to be a')+l('life Supporter..')+l('Are you like to be','g')+l('my huby..','g')})();
+function layout(){if(!W)return;const u=H/(2*.4142*dist),m=$('msg');m.style.cssText=`left:${W/2-6.5*u}px;width:${13*u}px;top:${H/2-5.2*u}px;height:${8.8*u}px`;let f=u*1.6;m.style.fontSize=f+'px';for(let k=0;k<40&&(m.scrollWidth>m.clientWidth+1||m.scrollHeight>m.clientHeight+1);k++){f*=.95;m.style.fontSize=f+'px'}}
+function heart3D(){const s=new T.Shape();for(let k=0;k<=64;k++){const t=k/64*2*Math.PI,x=16*Math.sin(t)**3,y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);k?s.lineTo(x,y):s.moveTo(x,y)}
+const g=new T.ExtrudeGeometry(s,{depth:6,bevelEnabled:true,bevelThickness:2.5,bevelSize:2,bevelSegments:8,curveSegments:32});g.translate(0,2.5,-3);
+const o=new T.Group();o.add(new T.Mesh(g,new T.MeshPhysicalMaterial({color:0xff1f66,metalness:.25,roughness:.22,clearcoat:1,clearcoatRoughness:.1,emissive:0xff0a50,emissiveIntensity:.35})));o.userData.base=3.6/36;o.scale.setScalar(0);o.position.set(0,-7.3,1);return o}
+// 3D flight
+let R,raf,cur,scene,cam,dist,W,H;
+const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+const Hh=t=>new T.Vector3(16*Math.sin(t)**3,13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)+2.5,0);
+const ss=x=>x*x*(3-2*x);
+function size(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();dist=Math.max(19/.4142,20/(.4142*cam.aspect))*1.06;layout()}
+function fly(i){
+  cur=i;show('fly');cancelAnimationFrame(raf);
+  const f=$('fly');f.classList.remove('on');$('msg').classList.remove('show');$('ctrl').classList.remove('show');
+  if(!R){R=new T.WebGLRenderer({canvas:$('cv'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));cam=new T.PerspectiveCamera(45,1,.1,500)}
+  scene=new T.Scene();lights(scene);size();
+  const sp=new Float32Array(900);for(let k=0;k<900;k+=3){sp[k]=(Math.random()-.5)*300;sp[k+1]=(Math.random()-.5)*200;sp[k+2]=-30-Math.random()*90}
+  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));
+  const stars=new T.Points(sg,new T.PointsMaterial({size:1.4,map:glow,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));scene.add(stars);
+  const col=new T.Color(planes[i][2]),N=1500,tp=new Float32Array(N*3),tg=new T.BufferGeometry();
+  tg.setAttribute('position',new T.BufferAttribute(tp,3));tg.setDrawRange(0,0);
+  const t1=new T.Points(tg,new T.PointsMaterial({size:2.2,color:col,map:glow,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+  const t2=new T.Points(tg,new T.PointsMaterial({size:.9,color:0xffffff,map:glow,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));scene.add(t1,t2);
+  const pl=build(planes[i]);pl.scale.setScalar(5.6/pl.userData.len);scene.add(pl);const h3=heart3D();scene.add(h3);
+  const inner=pl.userData.inner,D=8000,t0=performance.now();let last=null,hd=0,np=0,done=false,hs=0,pos=Hh(0);
+  requestAnimationFrame(()=>f.classList.add('on'));
+  function frame(now){
+    const el=now-t0,k=Math.min(el/D,1);
+    if(k<1){pos=Hh(k*2*Math.PI);if(last)hd=Math.atan2(pos.y-last.y,pos.x-last.x);last=pos.clone();
+      if(np<N){tp.set([pos.x,pos.y,0],np*3);np++;tg.setDrawRange(0,np);tg.attributes.position.needsUpdate=true}}
+    else{const m=(el-D)/1000*16;pos=last.clone().add(new T.Vector3(Math.cos(hd),Math.sin(hd),0).multiplyScalar(m));
+      if(!done&&el>D+400){done=true;hs=now;layout();$('msg').classList.add('show');setTimeout(()=>$('ctrl').classList.add('show'),4200)}
+      t1.material.size=2.2+.5*Math.sin(now/260)}
+    pl.position.copy(pos);pl.rotation.z=hd;inner.rotation.x=1+Math.sin(now/500)*.12;
+    if(pl.userData.prop)pl.userData.prop.rotation.x+=.6;
+    if(hs){const q=ss(Math.min((now-hs)/1400,1));h3.scale.setScalar(h3.userData.base*q*(1+.1*Math.pow(Math.max(0,Math.sin(now/230)),6)));h3.rotation.y=Math.sin(now/800)*.8}
+    const e=ss(Math.min(k*1.8,1)),push=k>=1?Math.min((el-D)/6000,1)*.07:0;
+    const wide=new T.Vector3(Math.sin(now/2600)*1.5*e,.5,dist*(1-push)),chase=new T.Vector3(pos.x-Math.cos(hd)*3,pos.y-Math.sin(hd)*3-2,14);
+    cam.position.lerpVectors(chase,wide,e);cam.lookAt(pos.clone().lerp(new T.Vector3(0,0,0),e));
+    stars.rotation.z=now/90000;R.render(scene,cam);raf=requestAnimationFrame(frame)}
+  raf=requestAnimationFrame(frame)}
+addEventListener('resize',()=>{if(R&&$('fly').classList.contains('on'))size()});
+</script>
+</body>
+</html>
